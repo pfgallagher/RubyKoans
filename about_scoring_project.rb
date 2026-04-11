@@ -30,7 +30,11 @@ require File.expand_path(File.dirname(__FILE__) + '/neo')
 # Your goal is to write the score method.
 
 def score(dice)
-  # You need to write this method
+  dice.tally.sum do |i, c|
+    triple = (c / 3) * (i == 1 ? 1000 : i * 100)
+    remainder = (c % 3) * (i == 1 ? 100 : i == 5 ? 50 : 0)
+    triple + remainder
+  end
 end
 
 class AboutScoringProject < Neo::Koan
